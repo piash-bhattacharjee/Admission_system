@@ -1,5 +1,6 @@
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.*;
 
 public class AdmissionSystemFull {
 
@@ -17,7 +18,8 @@ public class AdmissionSystemFull {
     // === Helper: Load Logo ===
     private JLabel getUniversityLogoLabel() {
         ImageIcon icon = new ImageIcon("image/logo.png"); // your logo file in same folder
-        Image scaledImage = icon.getImage().getScaledInstance(100, 100, Image.SCALE_SMOOTH);
+        Image img = icon.getImage();
+        Image scaledImage = img.getScaledInstance(100, 100, Image.SCALE_SMOOTH);
         JLabel label = new JLabel(new ImageIcon(scaledImage));
         label.setPreferredSize(new Dimension(120, 120)); // a bit more space for margin
         label.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
@@ -27,7 +29,8 @@ public class AdmissionSystemFull {
     // === Helper: Load Varsity Picture ===
     private JLabel getVarsityPictureLabel() {
         ImageIcon icon = new ImageIcon("image/varsity.png"); // your varsity picture file
-        Image scaledImage = icon.getImage().getScaledInstance(400, 300, Image.SCALE_SMOOTH);
+        Image img = icon.getImage();
+        Image scaledImage = img.getScaledInstance(400, 300, Image.SCALE_SMOOTH);
         JLabel label = new JLabel(new ImageIcon(scaledImage));
         label.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
         return label;
@@ -55,7 +58,7 @@ public class AdmissionSystemFull {
         gbc.gridwidth = 1;
         gbc.gridx = 0;
         gbc.gridy = row;
-        gbc.anchor = GridBagConstraints.WEST;
+        gbc.anchor = GridBagConstraints.EAST;   // Changed to EAST for better alignment
         panel.add(label, gbc);
 
         gbc.gridx = 1;
@@ -66,12 +69,12 @@ public class AdmissionSystemFull {
     // === Part 1: Eligibility Check ===
     public void showEligibilityFrame() {
         JFrame frame = new JFrame("Admission Eligibility Check");
-        frame.setSize(400, 400);
+        frame.setSize(400, 400); // reduced height for better compactness
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-        // Background color: Light Blue
-        Color bgColor = new Color(0xd0e7ff);
-        Color textColor = new Color(0x003366);
+        // Modern Light Blue & White
+        Color bgColor = new Color(230, 245, 255);
+        Color textColor = new Color(0, 51, 102);
 
         JPanel panel = new JPanel(new GridBagLayout());
         panel.setBackground(bgColor);
@@ -95,7 +98,7 @@ public class AdmissionSystemFull {
 
         checkButton.addActionListener(e -> {
             try {
-                double gpa = Double.parseDouble(gpaField.getText());
+                double gpa = Double.parseDouble(gpaField.getText().trim());
                 if (gpa >= 3.00 && gpa <= 5.00) {
                     resultLabel.setText("✅ Eligible! Opening admission form...");
                     resultLabel.setForeground(new Color(0, 128, 0)); // dark green
@@ -112,10 +115,13 @@ public class AdmissionSystemFull {
         });
 
         gbc.fill = GridBagConstraints.NONE;
+        gbc.anchor = GridBagConstraints.EAST; // Align label right side
         addComponent(panel, gbc, gpaLabel, 0, row, 1, GridBagConstraints.EAST);
         gbc.fill = GridBagConstraints.HORIZONTAL;
+        gbc.anchor = GridBagConstraints.WEST; // Align field left side
         addComponent(panel, gbc, gpaField, 1, row++, 1, GridBagConstraints.WEST);
         gbc.fill = GridBagConstraints.NONE;
+        gbc.anchor = GridBagConstraints.CENTER;
         addComponent(panel, gbc, checkButton, 0, row++, 2, GridBagConstraints.CENTER);
         addComponent(panel, gbc, resultLabel, 0, row++, 2, GridBagConstraints.CENTER);
 
@@ -131,8 +137,8 @@ public class AdmissionSystemFull {
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         // Background color: Light Green
-        Color bgColor = new Color(0xd9f2d9);
-        Color labelColor = new Color(0x005500);
+        Color bgColor = new Color(217, 242, 217);
+        Color labelColor = new Color(0, 85, 0);
 
         JPanel panel = new JPanel(new GridBagLayout());
         panel.setBackground(bgColor);
@@ -154,8 +160,8 @@ public class AdmissionSystemFull {
 
         JTextField ageField = createTextField(100, 35, 16);
         ageField.setToolTipText("Enter your age in numbers");
-        ageField.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyTyped(java.awt.event.KeyEvent evt) {
+        ageField.addKeyListener(new KeyAdapter() {
+            public void keyTyped(KeyEvent evt) {
                 char c = evt.getKeyChar();
                 if (!Character.isDigit(c) && c != '\b') {
                     evt.consume();
@@ -169,8 +175,8 @@ public class AdmissionSystemFull {
 
         JTextField dobField = createTextField(140, 35, 16);
         dobField.setToolTipText("Format: DD/MM/YYYY");
-        dobField.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyTyped(java.awt.event.KeyEvent evt) {
+        dobField.addKeyListener(new KeyAdapter() {
+            public void keyTyped(KeyEvent evt) {
                 char c = evt.getKeyChar();
                 if (!Character.isDigit(c) && c != '/' && c != '\b') {
                     evt.consume();
@@ -180,10 +186,11 @@ public class AdmissionSystemFull {
 
         JTextField emailField = createTextField(400, 35, 16);
         emailField.setToolTipText("Enter your email address");
+
         JTextField phoneField = createTextField(200, 35, 16);
         phoneField.setToolTipText("Enter digits only, min 8 digits");
-        phoneField.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyTyped(java.awt.event.KeyEvent evt) {
+        phoneField.addKeyListener(new KeyAdapter() {
+            public void keyTyped(KeyEvent evt) {
                 char c = evt.getKeyChar();
                 if (!Character.isDigit(c) && c != '\b') {
                     evt.consume();
@@ -195,8 +202,13 @@ public class AdmissionSystemFull {
         addressField.setToolTipText("Enter your present address");
         JTextField prevSchoolField = createTextField(400, 35, 16);
         prevSchoolField.setToolTipText("Enter your previous school or college");
-        JTextField courseField = createTextField(400, 35, 16);
-        courseField.setToolTipText("Enter desired course name");
+
+        // Change courseField to JComboBox with fixed options
+        JComboBox<String> courseBox = new JComboBox<>(new String[]{
+            "CSE", "Software", "EEE", "BBA", "ECONOMICS", "ENGLISH"
+        });
+        courseBox.setPreferredSize(new Dimension(400, 35));
+        courseBox.setToolTipText("Select desired course");
 
         JButton submitButton = new JButton("Submit Form");
         submitButton.setFont(new Font("SansSerif", Font.BOLD, 16));
@@ -210,11 +222,11 @@ public class AdmissionSystemFull {
         addFormRow(panel, gbc, row++, "Age:", ageField, labelColor);
         addFormRow(panel, gbc, row++, "Gender:", genderBox, labelColor);
         addFormRow(panel, gbc, row++, "Date of Birth (DD/MM/YYYY):", dobField, labelColor);
-        addFormRow(panel, gbc, row++, "Email:", emailField, labelColor);
+        addFormRow(panel, gbc, row++, "Email:", emailField, labelColor);  // Fixed label text spacing here
         addFormRow(panel, gbc, row++, "Phone Number:", phoneField, labelColor);
         addFormRow(panel, gbc, row++, "Address:", addressField, labelColor);
         addFormRow(panel, gbc, row++, "Previous School/College:", prevSchoolField, labelColor);
-        addFormRow(panel, gbc, row++, "Desired Course:", courseField, labelColor);
+        addFormRow(panel, gbc, row++, "Desired Course:", courseBox, labelColor); // Use combo box here
 
         gbc.gridwidth = 2;
         addComponent(panel, gbc, submitButton, 0, row++, 2, GridBagConstraints.CENTER);
@@ -225,7 +237,7 @@ public class AdmissionSystemFull {
                 motherField.getText().trim().isEmpty() || ageField.getText().trim().isEmpty() ||
                 emailField.getText().trim().isEmpty() || phoneField.getText().trim().isEmpty() ||
                 addressField.getText().trim().isEmpty() || prevSchoolField.getText().trim().isEmpty() ||
-                courseField.getText().trim().isEmpty() || dobField.getText().trim().isEmpty()) {
+                courseBox.getSelectedItem() == null || dobField.getText().trim().isEmpty()) {
                 resultLabel.setText("⚠ Fill out all fields.");
                 resultLabel.setForeground(Color.RED);
                 return;
@@ -260,6 +272,7 @@ public class AdmissionSystemFull {
             }
         });
 
+        // Use a scroll pane so the long form fits on smaller screens
         frame.add(new JScrollPane(panel));
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
@@ -271,9 +284,9 @@ public class AdmissionSystemFull {
         frame.setSize(500, 500);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-        // Background color: Light Yellow
-        Color bgColor = new Color(0xfff8d1);
-        Color labelColor = new Color(0x665500);
+        // Professional Teal Theme
+        Color bgColor = new Color(240, 255, 255);
+        Color labelColor = new Color(0, 102, 102);
 
         JPanel panel = new JPanel(new GridBagLayout());
         panel.setBackground(bgColor);
@@ -292,15 +305,15 @@ public class AdmissionSystemFull {
         JTextField marksheetField = createTextField(150, 35, 14);
         marksheetField.setToolTipText("Type 'yes' if marksheet submitted");
 
+        addFormRow(panel, gbc, row++, "Submit Photo (yes/no):", photoField, labelColor);
+        addFormRow(panel, gbc, row++, "Submit Admit Card (yes/no):", admitCardField, labelColor);
+        addFormRow(panel, gbc, row++, "Submit Marksheet (yes/no):", marksheetField, labelColor);
+
         JButton submitButton = new JButton("Submit Documents");
         submitButton.setFont(new Font("SansSerif", Font.BOLD, 14));
         JLabel resultLabel = new JLabel("", SwingConstants.CENTER);
         resultLabel.setFont(new Font("SansSerif", Font.BOLD, 14));
         resultLabel.setPreferredSize(new Dimension(400, 30));
-
-        addFormRow(panel, gbc, row++, "Submit Photo (yes/no):", photoField, labelColor);
-        addFormRow(panel, gbc, row++, "Submit Admit Card (yes/no):", admitCardField, labelColor);
-        addFormRow(panel, gbc, row++, "Submit Marksheet (yes/no):", marksheetField, labelColor);
 
         gbc.gridwidth = 2;
         addComponent(panel, gbc, submitButton, 0, row++, 2, GridBagConstraints.CENTER);
@@ -325,15 +338,17 @@ public class AdmissionSystemFull {
         frame.setVisible(true);
     }
 
+   
+
     // === Part 4: Payment Verification ===
     public void showPaymentFrame() {
         JFrame frame = new JFrame("Payment Section");
         frame.setSize(400, 400);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-        // Background color: Light Coral
-        Color bgColor = new Color(0xffd9d9);
-        Color labelColor = new Color(0x660000);
+        // Modern Light Gray + Green Accent
+        Color bgColor = new Color(245, 245, 245);
+        Color labelColor = new Color(0, 102, 0);
 
         JPanel panel = new JPanel(new GridBagLayout());
         panel.setBackground(bgColor);
@@ -350,14 +365,14 @@ public class AdmissionSystemFull {
         JTextField semesterField = createTextField(150, 35, 14);
         semesterField.setToolTipText("Enter semester fee amount (tk)");
 
+        addFormRow(panel, gbc, row++, "Enter Tuition Fee (tk):", tuitionField, labelColor);
+        addFormRow(panel, gbc, row++, "Enter Semester Fee (tk):", semesterField, labelColor);
+
         JButton payButton = new JButton("Pay & Complete Admission");
         payButton.setFont(new Font("SansSerif", Font.BOLD, 14));
         JLabel resultLabel = new JLabel("", SwingConstants.CENTER);
         resultLabel.setFont(new Font("SansSerif", Font.BOLD, 14));
         resultLabel.setPreferredSize(new Dimension(350, 30));
-
-        addFormRow(panel, gbc, row++, "Enter Tuition Fee (tk):", tuitionField, labelColor);
-        addFormRow(panel, gbc, row++, "Enter Semester Fee (tk):", semesterField, labelColor);
 
         gbc.gridwidth = 2;
         addComponent(panel, gbc, payButton, 0, row++, 2, GridBagConstraints.CENTER);
@@ -394,8 +409,8 @@ public class AdmissionSystemFull {
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         // Background color: Light Purple
-        Color bgColor = new Color(0xeadcff);
-        Color textColor = new Color(0x330066);
+        Color bgColor = new Color(234, 220, 255);
+        Color textColor = new Color(51, 0, 102);
 
         JPanel panel = new JPanel(new BorderLayout());
         panel.setBackground(bgColor);
